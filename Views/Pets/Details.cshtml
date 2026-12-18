@@ -1,0 +1,17 @@
+@model Pet
+@{
+    ViewData["Title"] = Model.Name;
+}
+<h1>@Model.Name</h1>
+@if (!string.IsNullOrEmpty(Model.PhotoPath))
+{
+    <img src="@Model.PhotoPath" alt="@Model.Name" style="max-width:200px" class="mb-3" />
+}
+<p>@Model.Species · @Model.Breed · @Model.BirthDate · @Model.WeightKg kg</p>
+<h2 class="h5">Aşılar</h2>
+<ul>
+@foreach (var item in Model.Vaccinations)
+{
+    <li>@item.VaccineName · @item.AppliedDate · sonraki: @(item.NextDoseDate?.ToString() ?? "-")</li>
+}
+</ul>

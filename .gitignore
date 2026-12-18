@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Veritabanı kullanıcı şifre özetlerini ve MCP anahtarlarını içerir.
+*.db
+*.db-shm
+*.db-wal
+
+wwwroot/uploads/

@@ -1,0 +1,31 @@
+@model List<ClinicService>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+<h1>Hizmetler</h1>
+@if (User.IsInRole("Admin"))
+{
+    <p><a class="btn btn-success" asp-action="Create">Yeni hizmet</a></p>
+}
+<table class="table">
+    <thead><tr><th>Hizmet</th><th>Süre</th><th>Ücret</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name<br /><small>@item.Description</small></td>
+            <td>@item.DurationMinutes dk</td>
+            <td>@item.Price.ToString("0.00") TL</td>
+            <td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button class="btn btn-link text-danger p-0" type="submit">Sil</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

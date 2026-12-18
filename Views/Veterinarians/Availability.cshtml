@@ -1,0 +1,40 @@
+@model Veterinarian
+@{
+    ViewData["Title"] = "Müsaitlik";
+}
+<h1>@Model.FullName müsaitlik saatleri</h1>
+<table class="table">
+    <thead><tr><th>Gün</th><th>Başlangıç</th><th>Bitiş</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Availabilities.OrderBy(x => x.DayOfWeek))
+    {
+        <tr>
+            <td>@item.DayOfWeek</td>
+            <td>@item.StartTime</td>
+            <td>@item.EndTime</td>
+            <td>
+                <form asp-action="DeleteAvailability" asp-route-id="@item.Id" method="post">
+                    <button class="btn btn-link text-danger p-0" type="submit">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<form asp-action="AddAvailability" method="post" class="row g-2 col-md-8">
+    <input type="hidden" name="veterinarianId" value="@Model.Id" />
+    <div class="col-md-3">
+        <select name="dayOfWeek" class="form-select">
+            <option value="1">Pazartesi</option>
+            <option value="2">Salı</option>
+            <option value="3">Çarşamba</option>
+            <option value="4">Perşembe</option>
+            <option value="5">Cuma</option>
+            <option value="6">Cumartesi</option>
+            <option value="0">Pazar</option>
+        </select>
+    </div>
+    <div class="col-md-3"><input type="time" name="startTime" class="form-control" value="09:00" /></div>
+    <div class="col-md-3"><input type="time" name="endTime" class="form-control" value="17:00" /></div>
+    <div class="col-md-3"><button class="btn btn-success" type="submit">Ekle</button></div>
+</form>

@@ -1,0 +1,9 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Hesabım";
+}
+<h1>Hesabım</h1>
+<p><strong>Ad:</strong> @Model.FullName</p>
+<p><strong>E-posta:</strong> @Model.Email</p>
+<p><strong>MCP anahtarı:</strong> <code>@Model.ApiKey</code></p>
+<p class="text-muted">MCP Inspector bu anahtarı <code>Authorization: Bearer ANAHTAR</code> başlığıyla kullanır.</p>

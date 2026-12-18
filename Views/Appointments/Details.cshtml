@@ -1,0 +1,24 @@
+@model Appointment
+@{
+    ViewData["Title"] = "Randevu detayı";
+}
+<h1>Randevu detayı</h1>
+<p>Hayvan: @Model.Pet?.Name</p>
+<p>Hizmet: @Model.ClinicService?.Name</p>
+<p>Süre: @Model.DurationMinutes dk</p>
+<p>Ücret: @Model.Price.ToString("0.00") TL</p>
+<p>Hekim: @Model.Veterinarian?.FullName</p>
+<p>Zaman: @Model.StartAt.ToString("dd.MM.yyyy HH:mm") - @Model.EndAt.ToString("HH:mm")</p>
+<p>Durum: @Model.Status</p>
+@if (Model.ExaminationNote != null)
+{
+    <p>Muayene notu: @Model.ExaminationNote.Note</p>
+}
+@if ((User.IsInRole("Admin") || User.IsInRole("Veteriner")) && Model.Status == AppointmentStatus.Onaylandi)
+{
+    <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="col-md-6">
+        <label class="form-label">Muayene notu</label>
+        <textarea name="note" class="form-control mb-2" required></textarea>
+        <button class="btn btn-success" type="submit">Tamamla</button>
+    </form>
+}

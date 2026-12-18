@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Yönetim";
+}
+<h1>Yönetim paneli</h1>
+<div class="row mb-3">
+    <div class="col-md-3"><div class="card card-body">Bekleyen randevu: @ViewBag.Pending</div></div>
+    <div class="col-md-3"><div class="card card-body">Hayvan: @ViewBag.Pets</div></div>
+    <div class="col-md-3"><div class="card card-body">Hekim: @ViewBag.Vets</div></div>
+    <div class="col-md-3"><div class="card card-body">Hizmet: @ViewBag.Services</div></div>
+</div>
+<p>
+    <a class="btn btn-outline-success" asp-controller="Clinic" asp-action="Edit">Klinik</a>
+    <a class="btn btn-outline-success" asp-controller="Services" asp-action="Index">Hizmetler</a>
+    <a class="btn btn-outline-success" asp-controller="Veterinarians" asp-action="Index">Hekimler</a>
+    <a class="btn btn-outline-success" asp-controller="Appointments" asp-action="Index">Randevular</a>
+    <a class="btn btn-outline-success" href="/api/reports/services">Ciro raporu</a>
+</p>

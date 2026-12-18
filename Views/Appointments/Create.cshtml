@@ -1,0 +1,37 @@
+@model AppointmentFormViewModel
+@{
+    ViewData["Title"] = "Randevu al";
+    var pets = ViewBag.Pets as List<Pet> ?? new List<Pet>();
+    var services = ViewBag.Services as List<ClinicService> ?? new List<ClinicService>();
+    var vets = ViewBag.Veterinarians as List<Veterinarian> ?? new List<Veterinarian>();
+}
+<h1>Randevu al</h1>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="PetId" class="form-label"></label>
+        <select asp-for="PetId" class="form-select">
+            @foreach (var pet in pets) { <option value="@pet.Id">@pet.Name</option> }
+        </select>
+        <span asp-validation-for="PetId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClinicServiceId" class="form-label"></label>
+        <select asp-for="ClinicServiceId" class="form-select">
+            @foreach (var service in services) { <option value="@service.Id">@service.Name (@service.DurationMinutes dk)</option> }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VeterinarianId" class="form-label"></label>
+        <select asp-for="VeterinarianId" class="form-select">
+            @foreach (var vet in vets) { <option value="@vet.Id">@vet.FullName</option> }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="StartAt" class="form-label"></label>
+        <input asp-for="StartAt" class="form-control" type="datetime-local" />
+        <span asp-validation-for="StartAt" class="text-danger"></span>
+    </div>
+    <button class="btn btn-success" type="submit">Randevu oluştur</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

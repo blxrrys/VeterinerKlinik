@@ -1,0 +1,28 @@
+@model List<Veterinarian>
+@{
+    ViewData["Title"] = "Hekimler";
+}
+<h1>Veteriner hekimler</h1>
+@if (User.IsInRole("Admin"))
+{
+    <p><a class="btn btn-success" asp-action="Create">Yeni hekim</a></p>
+}
+@foreach (var vet in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">@vet.FullName</h2>
+            <p>Uzmanlık: @vet.Specialty</p>
+            <p>Hizmetler: @string.Join(", ", vet.Services.Select(x => x.ClinicService?.Name))</p>
+            <p>Müsaitlik: @string.Join(", ", vet.Availabilities.Select(x => $"{x.DayOfWeek} {x.StartTime}-{x.EndTime}"))</p>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@vet.Id">Düzenle</a>
+                <a asp-action="Availability" asp-route-id="@vet.Id">Saatler</a>
+                <form asp-action="Delete" asp-route-id="@vet.Id" method="post" class="d-inline">
+                    <button class="btn btn-link text-danger p-0" type="submit">Sil</button>
+                </form>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,37 @@
+@model List<Appointment>
+@{
+    ViewData["Title"] = "Randevular";
+}
+<h1>Randevular</h1>
+@if (User.IsInRole("Uye"))
+{
+    <p><a class="btn btn-success" asp-action="Create">Randevu al</a></p>
+}
+<table class="table">
+    <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th>Ücret</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.StartAt.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@item.Pet?.Name</td>
+            <td>@item.ClinicService?.Name (@item.DurationMinutes dk)</td>
+            <td>@item.Veterinarian?.FullName</td>
+            <td>@item.Price.ToString("0.00") TL</td>
+            <td>@item.Status</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Detay</a>
+                @if ((User.IsInRole("Admin") || User.IsInRole("Veteriner")) && item.Status == AppointmentStatus.Bekliyor)
+                {
+                    <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline"><button class="btn btn-link p-0" type="submit">Onayla</button></form>
+                    <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="d-inline"><button class="btn btn-link text-danger p-0" type="submit">Reddet</button></form>
+                }
+                @if (User.IsInRole("Admin"))
+                {
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"><button class="btn btn-link text-danger p-0" type="submit">Sil</button></form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

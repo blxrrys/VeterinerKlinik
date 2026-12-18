@@ -1,0 +1,7 @@
+@model Pet
+@{
+    ViewData["Title"] = "Hayvan düzenle";
+}
+<h1>Hayvan düzenle</h1>
+<partial name="_PetForm" model="Model" />
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

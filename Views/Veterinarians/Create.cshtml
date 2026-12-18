@@ -1,0 +1,25 @@
+@model VeterinarianFormViewModel
+@{
+    ViewData["Title"] = "Hekim ekle";
+    var services = ViewBag.Services as List<ClinicService> ?? new List<ClinicService>();
+}
+<h1>Hekim ekle</h1>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" /><span asp-validation-for="Password" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Specialty" class="form-label"></label><input asp-for="Specialty" class="form-control" /><span asp-validation-for="Specialty" class="text-danger"></span></div>
+    <div class="mb-3">
+        <label class="form-label">Hizmetler</label>
+        @foreach (var service in services)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="ServiceIds" value="@service.Id" />
+                <label class="form-check-label">@service.Name</label>
+            </div>
+        }
+    </div>
+    <button class="btn btn-success" type="submit">Kaydet</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,7 @@
+@model VaccinationRecord
+@{
+    ViewData["Title"] = "Aşı ekle";
+}
+<h1>Aşı kaydı ekle</h1>
+<partial name="_VaccinationForm" model="Model" />
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

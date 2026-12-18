@@ -1,0 +1,21 @@
+@model VaccinationRecord
+@{
+    var pets = ViewBag.Pets as List<Pet> ?? new List<Pet>();
+}
+<form method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="PetId" class="form-label">Hayvan</label>
+        <select asp-for="PetId" class="form-select">
+            @foreach (var pet in pets)
+            {
+                <option value="@pet.Id">@pet.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3"><label asp-for="VaccineName" class="form-label"></label><input asp-for="VaccineName" class="form-control" /><span asp-validation-for="VaccineName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="AppliedDate" class="form-label"></label><input asp-for="AppliedDate" class="form-control" type="date" /></div>
+    <div class="mb-3"><label asp-for="NextDoseDate" class="form-label"></label><input asp-for="NextDoseDate" class="form-control" type="date" /></div>
+    <button class="btn btn-success" type="submit">Kaydet</button>
+</form>

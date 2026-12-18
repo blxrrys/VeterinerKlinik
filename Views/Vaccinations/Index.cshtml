@@ -1,0 +1,32 @@
+@model List<VaccinationRecord>
+@{
+    ViewData["Title"] = "Aşılar";
+}
+<h1>Aşı kayıtları</h1>
+@if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+{
+    <p><a class="btn btn-success" asp-action="Create">Yeni aşı kaydı</a></p>
+}
+<table class="table">
+    <thead><tr><th>Hayvan</th><th>Aşı</th><th>Tarih</th><th>Sonraki doz</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Pet?.Name</td>
+            <td>@item.VaccineName</td>
+            <td>@item.AppliedDate</td>
+            <td>@item.NextDoseDate</td>
+            <td>
+                @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button class="btn btn-link text-danger p-0" type="submit">Sil</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

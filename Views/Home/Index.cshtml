@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Ana sayfa";
+    var clinic = ViewBag.Clinic as Clinic;
+    var services = ViewBag.Services as List<ClinicService> ?? new List<ClinicService>();
+}
+
+<div class="p-4 mb-4 bg-light rounded">
+    <h1>@(clinic?.Name ?? "Veteriner Kliniği")</h1>
+    <p class="mb-1">@clinic?.Address · @clinic?.Phone</p>
+    <p class="mb-0">Çalışma: @clinic?.WorkingDays, @clinic?.OpenTime - @clinic?.CloseTime</p>
+</div>
+
+<h2>Hizmetler</h2>
+<div class="row">
+    @foreach (var service in services)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="h5">@service.Name</h3>
+                    <p>@service.Description</p>
+                    <p class="mb-0">@service.DurationMinutes dk · @service.Price.ToString("0.00") TL</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

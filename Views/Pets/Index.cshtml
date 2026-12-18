@@ -1,0 +1,27 @@
+@model List<Pet>
+@{
+    ViewData["Title"] = "Hayvanlar";
+}
+<h1>Evcil hayvanlar</h1>
+<p><a class="btn btn-success" asp-action="Create">Yeni hayvan</a></p>
+<table class="table">
+    <thead><tr><th>Ad</th><th>Tür</th><th>Irk</th><th>Kilo</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var pet in Model)
+    {
+        <tr>
+            <td>@pet.Name</td>
+            <td>@pet.Species</td>
+            <td>@pet.Breed</td>
+            <td>@pet.WeightKg</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@pet.Id">Detay</a>
+                <a asp-action="Edit" asp-route-id="@pet.Id">Düzenle</a>
+                <form asp-action="Delete" asp-route-id="@pet.Id" method="post" class="d-inline">
+                    <button class="btn btn-link text-danger p-0" type="submit">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
